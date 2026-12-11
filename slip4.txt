@@ -1,0 +1,146 @@
+
+#include <stdio.h>
+#include <time.h>
+
+void merge(int a[], int l, int m, int r)
+{
+    int i, j, k;
+    int b[100];
+
+    i = l;
+    j = m + 1;
+    k = l;
+
+    while(i <= m && j <= r)
+    {
+        if(a[i] < a[j])
+            b[k++] = a[i++];
+        else
+            b[k++] = a[j++];
+    }
+
+    while(i <= m)
+        b[k++] = a[i++];
+
+    while(j <= r)
+        b[k++] = a[j++];
+
+    for(i = l; i <= r; i++)
+        a[i] = b[i];
+}
+
+void mergesort(int a[], int l, int r)
+{
+    int m;
+
+    if(l < r)
+    {
+        m = (l + r) / 2;
+
+        mergesort(a, l, m);
+        mergesort(a, m+1, r);
+
+        merge(a, l, m, r);
+    }
+}
+
+int main()
+{
+    int a[100], n, i;
+    clock_t start, end;
+
+    printf("Enter number of elements: ");
+    scanf("%d", &n);
+
+    printf("Enter elements:\n");
+    for(i = 0; i < n; i++)
+        scanf("%d", &a[i]);
+
+    start = clock();
+
+    mergesort(a, 0, n-1);
+
+    end = clock();
+
+    printf("Sorted elements:\n");
+    for(i = 0; i < n; i++)
+        printf("%d ", a[i]);
+
+    printf("\nTime required: %f seconds",
+        (double)(end-start)/CLOCKS_PER_SEC);
+
+    return 0;
+}
+
+
+
+
+
+
+#include <stdio.h>
+
+int main()
+{
+    int n, i, j;
+    float weight[20], profit[20], ratio[20];
+    float capacity, total = 0, temp;
+
+    printf("Enter number of items: ");
+    scanf("%d", &n);
+
+    printf("Enter weights and profits:\n");
+
+    for(i = 0; i < n; i++)
+    {
+        scanf("%f %f", &weight[i], &profit[i]);
+        ratio[i] = profit[i] / weight[i];
+    }
+
+    printf("Enter knapsack capacity: ");
+    scanf("%f", &capacity);
+
+    // Sort according to profit/weight ratio
+    for(i = 0; i < n-1; i++)
+    {
+        for(j = i+1; j < n; j++)
+        {
+            if(ratio[i] < ratio[j])
+            {
+                temp = ratio[i];
+                ratio[i] = ratio[j];
+                ratio[j] = temp;
+
+                temp = weight[i];
+                weight[i] = weight[j];
+                weight[j] = temp;
+
+                temp = profit[i];
+                profit[i] = profit[j];
+                profit[j] = temp;
+            }
+        }
+    }
+
+    for(i = 0; i < n; i++)
+    {
+        if(weight[i] <= capacity)
+        {
+            total = total + profit[i];
+            capacity = capacity - weight[i];
+        }
+        else
+        {
+            total = total + ratio[i] * capacity;
+            break;
+        }
+    }
+
+    printf("\nMaximum Profit = %.2f", total);
+
+    return 0;
+}
+
+
+
+
+
